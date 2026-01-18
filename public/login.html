@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoundMe - Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e3f2fd;
+    }
+
+    nav {
+      background: #1e88e5;
+      padding: 15px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .active {
+      border-bottom: 2px solid #fff;
+      font-weight: bold;
+    }
+
+    .login-container {
+      width: 350px;
+      margin: 60px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1e88e5;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+
+    .link {
+      margin-top: 15px;
+      display: block;
+      color: #1e88e5;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">FoundMe</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#" onclick="checkLogin()">Upload Barang Temuan</a></li>
+      <li><a class="active" href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="login-container">
+    <h2>Login</h2>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input id="username" type="text" placeholder="Masukkan username" required />
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Masukkan password" required />
+    </div>
+
+    <button onclick="login()">Masuk</button>
+
+    <a class="link" onclick="createAccount()">Buat Akun</a>
+  </div>
+
+  <script>
+
+    /* 🔒 PROTEKSI LOGIN: jika user buka index.html tapi belum login */
+    if (window.location.pathname.includes("index.html") || window.location.pathname === "/") {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        alert("Silakan login terlebih dahulu!");
+        window.location.href = "login.html";
+      }
+    }
+
+    /* 🔒 Jika user sudah login dan membuka login.html → langsung ke Home */
+    if (window.location.pathname.includes("login.html")) {
+      if (localStorage.getItem("loggedIn") === "true") {
+        window.location.href = "index.html";
+      }
+    }
+
+    // Jika belum login → tidak bisa upload
+    function checkLogin() {
+      if (localStorage.getItem("loggedIn") === "true") {
+        window.location.href = "upload.html";
+      } else {
+        alert("Silakan login terlebih dahulu!");
+        window.location.href = "login.html";
+      }
+    }
+
+    // Login
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      const savedUser = localStorage.getItem("username");
+      const savedPass = localStorage.getItem("password");
+
+      if (!savedUser) {
+        alert("Belum punya akun! Klik 'Buat Akun'.");
+        return;
+      }
+
+      if (user === savedUser && pass === savedPass) {
+        localStorage.setItem("loggedIn", "true");
+        alert("Login berhasil!");
+        window.location.href = "index.html";
+      } else {
+        alert("Username atau password salah!");
+      }
+    }
+
+    // Buat akun
+    function createAccount() {
+      const user = prompt("Buat Username:");
+      const pass = prompt("Buat Password:");
+
+      if (user && pass) {
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+        alert("Akun berhasil dibuat! Silakan login.");
+      }
+    }
+  </script>
+
+</body>
+</html>

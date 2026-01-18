@@ -1,0 +1,133 @@
+/* ======= NAVBAR ======= */
+.navbar {
+    background: white;
+    padding: 10px 20px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .logo img {
+    width: 40px;
+}
+
+.navbar .logo span {
+    font-size: 20px;
+    color: #0d3b84;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #e32626;
+    transition: 0.2s;
+}
+
+.navbar ul li a:hover {
+    color: #1ca64c;
+}
+
+/* ======= BODY ======= */
+body {
+    font-family: Arial;
+    background: #f3f3f3;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding-top: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #0d3b84;
+}
+
+/* ======= FORM ======= */
+form {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 6px solid #e7b340;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 320px;
+}
+
+form h2 {
+    color: #e32626;
+}
+
+input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+}
+
+button {
+    background: #1ca64c;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+button:hover {
+    background: #0b7d33;
+}
+
+/* ======= CARD LIST ======= */
+#list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    border-top: 5px solid #e32626;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    height: 130px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #0d3b84;
+    margin: 8px 0 5px;
+}
+
+.card p {
+    color: #555;
+    margin: 2px 0;
+}

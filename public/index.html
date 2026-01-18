@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoundMe - Home</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f0fa;
+    }
+
+    nav {
+      background: #1e88e5;
+      padding: 15px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+    }
+
+    .active {
+      border-bottom: 2px solid white;
+      font-weight: bold;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 40px 10px 10px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-controls input {
+      padding: 10px 15px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+    }
+
+    .filter-btn {
+      padding: 10px 15px;
+      background: white;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #1e88e5;
+      color: white;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      padding-bottom: 120px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: white;
+      font-size: 13px;
+    }
+
+    .done { background: #2ecc71; }
+    .pending { background: #e67e22; }
+
+    .btn-selesai {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: #1e88e5;
+      color: white;
+      cursor: pointer;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    /* === BARU : MODAL VERIFIKASI === */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99;
+    }
+
+    .modal-box {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<nav>
+  <div class="logo">FoundMe</div>
+  <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="upload.html">Upload Barang Temuan</a></li>
+    <li><a href="login.html" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="welcome">
+  Selamat datang di FoundMe 👋
+  <div style="font-size:18px; margin-top:8px; opacity:0.8;">
+    Barang hilang bisa dicari di sini…<br>
+    kalau kamu yang hilang arah, itu beda cerita ya.
+  </div>
+</div>
+
+<div class="top-controls">
+  <input type="text" id="searchInput" placeholder="Cari barang...">
+  <button class="filter-btn active" onclick="filterStatus('all', event)">Semua</button>
+  <button class="filter-btn" onclick="filterStatus('pending', event)">Belum Dikembalikan</button>
+  <button class="filter-btn" onclick="filterStatus('done', event)">Sudah Dikembalikan</button>
+</div>
+
+<div class="container" id="listBarang"></div>
+
+<footer>© 2025 FoundMe — Sistem Informasi Barang Temuan</footer>
+
+<!-- === BARU : MODAL VERIFIKASI === -->
+<div class="modal" id="modalVerifikasi">
+  <div class="modal-box">
+    <h3>Verifikasi Kepemilikan</h3>
+    <input id="v1" placeholder="Warna asli barang">
+    <input id="v2" placeholder="Ciri khusus barang">
+    <input id="v3" placeholder="Terakhir hilang di mana?">
+    <input id="v4" placeholder="Isi di dalam barang">
+    <input id="v5" placeholder="Perkiraan tanggal hilang">
+
+    <button class="btn-selesai" onclick="kirimVerifikasi()">Kirim Klaim</button>
+    <button class="btn-selesai" style="background:#e74c3c" onclick="tutupModal()">Batal</button>
+  </div>
+</div>
+
+<script>
+  let filterMode = "all";
+  let indexAktif = null;
+
+  function loadBarang() {
+    let data = JSON.parse(localStorage.getItem("barangTemuan")) || [];
+    let container = document.getElementById("listBarang");
+    let search = searchInput.value.toLowerCase();
+
+    let filtered = data.filter(item => {
+      let match = item.nama.toLowerCase().includes(search);
+      if (filterMode === "pending") return !item.selesai && match;
+      if (filterMode === "done") return item.selesai && match;
+      return match;
+    });
+
+    container.innerHTML = filtered.length === 0
+      ? "<p style='grid-column:1/-1;text-align:center'>Tidak ada data ditemukan</p>"
+      : "";
+
+    filtered.forEach((item, i) => {
+      container.innerHTML += `
+        <div class="card">
+          <span class="badge ${item.selesai ? 'done' : 'pending'}">
+            ${item.selesai ? "Sudah Dikembalikan" : "Belum Dikembalikan"}
+          </span>
+
+          <img src="${item.foto}">
+          <h3>${item.nama}</h3>
+          <p><b>Lokasi:</b> ${item.lokasi}</p>
+
+          <button class="btn-selesai" onclick="bukaVerifikasi(${i})">
+            Ajukan Klaim Kepemilikan
+          </button>
+
+          ${!item.selesai ? `
+            <button class="btn-selesai" style="background:#7f8c8d" onclick="tandaiSelesai(${i})">
+              Tandai Selesai
+            </button>` : ""}
+        </div>
+      `;
+    });
+  }
+
+  function bukaVerifikasi(i) {
+    indexAktif = i;
+    modalVerifikasi.style.display = "block";
+  }
+
+  function tutupModal() {
+    modalVerifikasi.style.display = "none";
+  }
+
+  function kirimVerifikasi() {
+    let data = JSON.parse(localStorage.getItem("barangTemuan")) || [];
+    let jawaban = {
+      warna: v1.value,
+      ciri: v2.value,
+      lokasi: v3.value,
+      isi: v4.value,
+      tanggal: v5.value
+    };
+
+    if (!data[indexAktif].verifikasi) {
+      data[indexAktif].verifikasi = [];
+    }
+
+    data[indexAktif].verifikasi.push(jawaban);
+    localStorage.setItem("barangTemuan", JSON.stringify(data));
+
+    alert("Klaim berhasil dikirim");
+    tutupModal();
+  }
+
+  function filterStatus(mode, e) {
+    filterMode = mode;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    loadBarang();
+  }
+
+  function tandaiSelesai(i) {
+    let data = JSON.parse(localStorage.getItem("barangTemuan")) || [];
+    data[i].selesai = true;
+    localStorage.setItem("barangTemuan", JSON.stringify(data));
+    loadBarang();
+  }
+
+  function logout() {
+    localStorage.setItem("loggedIn", "false");
+  }
+
+  searchInput.addEventListener("input", loadBarang);
+  loadBarang();
+</script>
+
+</body>
+</html>
